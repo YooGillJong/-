@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="그래픽스, 게임 엔진, C++ 개인 학습 위키">
+<title>렌더링 노트</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<div class="workspace">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon" data-icon="Box"></span><div><strong>렌더링 노트</strong><small>그래픽스 학습 위키</small></div><button class="icon close-mobile" data-action="close-menu" aria-label="목록 닫기" data-icon="ChevronLeft"></button></div>
+    <button class="primary create" data-action="new" disabled><span data-icon="Plus"></span> 새 노트</button>
+    <label class="search"><span data-icon="Search"></span><input id="search" placeholder="노트 검색" aria-label="제목, 카테고리, 태그, 본문 검색"><kbd>Ctrl K</kbd></label>
+    <div class="rail-scroll"><div class="rail-label">카테고리</div><nav id="categories" aria-label="카테고리"></nav><div id="tag-filter"></div><div class="rail-label notes-label"><span>노트</span><span id="note-count"></span></div><nav id="notes" aria-label="노트 목록"></nav></div>
+    <div class="sidebar-footer">
+      <button data-action="import" disabled><span data-icon="ArrowUpFromLine"></span> 가져오기</button>
+      <button data-action="json" disabled><span data-icon="ArrowDownToLine"></span> JSON 내보내기</button>
+      <input hidden id="files" type="file" accept=".md,.markdown,.json">
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb"><button class="icon mobile-toggle" data-action="menu" aria-label="노트 목록 열기" data-icon="Menu"></button><span class="crumb-icon" data-icon="BookOpen"></span><span>학습 위키</span><span data-icon="ChevronRight"></span><strong id="breadcrumb">모든 노트</strong></div><div class="private"><span data-icon="LockKeyhole"></span> 비공개</div></header>
+    <div class="canvas"><div id="notice" role="status" hidden></div><div id="content"></div></div>
+  </main>
+</div>
+</body>
+</html>
