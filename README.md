@@ -1,5 +1,7 @@
 # RenderLab — DX11 렌더링 엔진
 
+[학습 노트 사이트](https://rendering-lab-notes.lovablehummingbird3.chatgpt.site) · [이번 세션의 학습 기록](docs/learning/00-session-overview.md) · [Git·사이트 동기화 방법](docs/SITE-SYNC.md)
+
 처음 학습한다면 **[01. 색상 삼각형 하나를 화면에 띄우기](Samples/01_HelloTriangle/README.md)**부터 시작하세요. `HelloTriangle`은 정점 위치·색상과 Draw 호출만으로 구성한 별도 실습입니다.
 
 ```powershell
