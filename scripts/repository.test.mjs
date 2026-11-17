@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {repositorySnapshot} from "../data/repository-notes.js";
+import {handleRepository} from "../worker/repository.js";
+import {isRepositoryNote,copyForPersonal,sourceUrl,compareNotes} from "../ui/repository.js";
+import {categories,states} from "../ui/notes.js";
+
+test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
+  const repo = repositorySnapshot;
+  assert.equal(repo.notes.length,18);
+  assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
+  assert.match(repo.commit,/^[0-9a-f]{40}$/);
+  for (const note of repo.notes) {
+    assert.ok(isRepositoryNote(note));
+    assert.ok(categories.includes(note.category));
+    assert.ok(states.includes(note.status));
+    assert.ok(note.body.startsWith("# ") && note.body.length>500);
+    assert.ok(Number.isFinite(Date.parse(note.updatedAt)));
+    assert.ok(sourceUrl(repo,note.documentPath).includes(repo.commit));
+    assert.ok(note.codePaths.every(path=>sourceUrl(repo,path).includes(repo.commit)));
+  }
+  assert.ok(repo.notes.some(n=>n.body.includes("CPU") && n.body.includes("GPU")));
+  assert.ok(repo.notes.find(n=>n.id==="git-step-6").body.includes("offsetof"));
+});
+
+test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
+  const get = handleRepository(new Request("https://local.test/api/repository"),repositorySnapshot);
+  assert.equal(get.status,200);
+  assert.match(get.headers.get("cache-control"),/private/);
+  assert.equal((await get.json()).notes.length,18);
+  const head = handleRepository(new Request("https://local.test/api/repository",{method:"HEAD"}),repositorySnapshot);
+  assert.equal(await head.text(),"");
+  for (const method of ["POST","PATCH","DELETE"]) {
+    assert.equal(handleRepository(new Request("https://local.test/api/repository",{method}),repositorySnapshot).status,405);
+  }
+});
+
+test("copying a Git note produces an independent new personal draft, preserving the source", () => {
+  const original = structuredClone(repositorySnapshot.notes[0]);
+  const draft = copyForPersonal(original);
+  assert.equal(draft.id,"");
+  assert.equal(draft.updatedAt,"");
+  assert.equal(isRepositoryNote(draft),false);
+  assert.equal(draft.source,undefined);
+  draft.tags.push("내 태그");
+  assert.ok(!original.tags.includes("내 태그"));
+  assert.equal(draft.body,original.body);
+  assert.match(draft.title,/내 메모/);
+});
+
+test("source links stay on the expected GitHub repository and reject traversal", () => {
+  assert.equal(sourceUrl(repositorySnapshot,"../.env"),"");
+  assert.equal(sourceUrl(repositorySnapshot,"/secret"),"");
+  assert.equal(sourceUrl({...repositorySnapshot,repositoryUrl:"javascript:alert(1)"},"file.md"),"");
+  assert.equal(sourceUrl({...repositorySnapshot,commit:"main"},"file.md"),"");
+});
+
+test("Git reading order remains stable alongside personal notes", () => {
+  const personal={id:"personal",updatedAt:"2099-01-01T00:00:00.000Z"};
+  const notes=[personal,...repositorySnapshot.notes.toReversed()].sort(compareNotes);
+  assert.equal(notes[0].id,"git-session-overview");
+  assert.equal(notes.at(-1),personal);
+});

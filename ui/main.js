@@ -1,5 +1,6 @@
 import {marked} from "./marked.mjs";
 import {categories, states} from "./notes.js";
+import {isRepositoryNote, copyForPersonal, sourceUrl, compareNotes} from "./repository.js";
 const empty = (category        ) => ({
   id: "", title: "", body: "", tags: [], status: "예정", updatedAt: "",
   category: categories.find(value => value === category) ?? categories[0],
@@ -64,7 +65,7 @@ const $ = selector => document.querySelector(selector);
 const attr = value => esc(String(value)).replaceAll('"',"&quot;");
 const stateClass = status => status === "완료" ? "done" : status === "학습 중" ? "progress" : "planned";
 const categoryIcons = ["Shapes","Triangle","Layers","Layers","Box","Code","Braces"];
-const state = { notes:[], selected:"", category:"", tag:"", query:"", draft:null, tagText:"", preview:false, busy:false, loading:true, error:"" };
+const state = { notes:[], repository:null, repositoryError:"", personalUnavailable:false, selected:"", category:"", tag:"", query:"", draft:null, tagText:"", preview:false, busy:false, loading:true, error:"" };
 const sidebar = $(".sidebar");
 const content = $("#content");
 const notice = $("#notice");
@@ -123,6 +124,12 @@ function render() {
   const visible = visibleNotes();
   const active = visible.find(note => note.id === state.selected) ?? visible[0];
   const {draft, notes, loading, busy, error} = state;
+  const repository = state.repository;
+  $("#repository-panel").innerHTML = repository
+    ? `<div class="repo-heading">${icon("Code",14)}<span>GitHub 원본 연결</span><button class="repo-refresh" data-action="reload" title="사이트에 반영된 노트 다시 읽기" aria-label="사이트에 반영된 노트 다시 읽기" ${busy ? "disabled" : ""}>↻</button></div>
+      <a class="repo-name" href="${attr(repository.repositoryUrl)}" target="_blank" rel="noopener noreferrer">${esc(repository.repositoryUrl.replace("https://github.com/",""))} ↗</a>
+      <div class="repo-caption">Git 관리 ${repository.notes.length}개 · <a href="${attr(sourceUrl(repository))}" target="_blank" rel="noopener noreferrer">${esc(repository.branch)} @ ${repository.commit.slice(0,7)}</a></div>`
+    : `<span class="repo-label">${state.repositoryError ? "Git 노트를 불러오지 못했습니다." : "Git 원본을 확인하는 중"}</span>`;
   const categoryItems = ["",...categories];
   $("#categories").innerHTML = categoryItems.map((name,index) => {
     const selected = state.category === name && (name || !state.tag);
@@ -134,8 +141,8 @@ function render() {
   $("#notes").innerHTML = visible.map(note => `<button class="note-link${!draft && active?.id === note.id ? " current" : ""}" data-action="select" data-value="${note.id}">${icon("FileText",15)}<span>${esc(note.title)}</span><i class="${stateClass(note.status)}" title="${note.status}"></i></button>`).join("")
     || (!loading ? '<div class="list-empty">표시할 노트가 없습니다.</div>' : "");
   $("#breadcrumb").textContent = draft?.category ?? active?.category ?? "모든 노트";
-  $('[data-action="new"]').disabled = loading || !!error || busy;
-  $('[data-action="import"]').disabled = loading || !!error || busy;
+  $('[data-action="new"]').disabled = loading || !!error || state.personalUnavailable || busy;
+  $('[data-action="import"]').disabled = loading || !!error || state.personalUnavailable || busy;
   $('[data-action="json"]').disabled = busy || !notes.length;
   if (loading || error || (!draft && !active)) {
     const heading = loading ? "노트를 불러오는 중" : error ? "노트를 불러올 수 없습니다" : notes.length ? "검색 결과가 없습니다" : "아직 노트가 없습니다";
@@ -157,12 +164,17 @@ function render() {
   } else {
     content.innerHTML = `<article>
       <div class="article-top"><span class="document-icon">${icon("FileText",26)}</span><div class="actions">
-        <button class="button" data-action="edit" ${busy ? "disabled" : ""}>${icon("Pencil",15)} 편집</button>
+        <button class="button" data-action="edit" ${busy || state.personalUnavailable ? "disabled" : ""}>${icon("Pencil",15)} ${isRepositoryNote(active) ? "내 메모로 복사" : "편집"}</button>
         <button class="button icon" data-action="markdown" aria-label="Markdown 내보내기" title="Markdown 내보내기">${icon("ArrowDownToLine")}</button>
-        <button class="button icon danger" data-action="delete" aria-label="노트 삭제" title="노트 삭제" ${busy ? "disabled" : ""}>${icon("Trash2")}</button>
+        ${isRepositoryNote(active) ? "" : `<button class="button icon danger" data-action="delete" aria-label="노트 삭제" title="노트 삭제" ${busy ? "disabled" : ""}>${icon("Trash2")}</button>`}
       </div></div>
       <h1>${esc(active.title)}</h1>
-      <div class="metadata"><span class="status ${stateClass(active.status)}"><i></i>${active.status}</span><span class="updated">${icon("Clock",15)} 수정 ${koreanDate.format(new Date(active.updatedAt))}</span></div>
+      <div class="metadata"><span class="status ${stateClass(active.status)}"><i></i>${active.status}</span><span class="updated">${icon("Clock",15)} ${isRepositoryNote(active) ? "Git 반영" : "수정"} ${koreanDate.format(new Date(active.updatedAt))}</span>${isRepositoryNote(active) ? '<span class="source-badge">Git 관리</span>' : ""}</div>
+      ${isRepositoryNote(active) && repository ? `<aside class="source-card" aria-label="학습 노트 Git 원본">
+        <div class="source-card-top"><strong>${icon("Code",15)} ${esc(repository.branch)} @ ${repository.commit.slice(0,7)}</strong><a href="${attr(sourceUrl(repository,active.documentPath))}" target="_blank" rel="noopener noreferrer">Markdown 원본 ↗</a></div>
+        <p>Git에서 관리하는 학습 기록입니다. 개인적인 보충 내용은 내 메모로 복사해 저장하세요.</p>
+        <div class="code-links">${active.codePaths.map(path => `<a href="${attr(sourceUrl(repository,path))}" target="_blank" rel="noopener noreferrer" title="${attr(path)}">${esc(path.split("/").at(-1))} ↗</a>`).join("")}</div>
+      </aside>` : ""}
       ${active.tags.length ? `<div class="tags">${icon("Tags",15)}${active.tags.map(tag => `<button data-action="tag" data-value="${attr(tag)}"># ${esc(tag)}</button>`).join("")}</div>` : ""}
       <div class="article-divider"></div>
       ${active.body ? '<div class="markdown"></div>' : '<p class="list-empty">본문이 비어 있습니다.</p>'}
@@ -185,19 +197,32 @@ function discard() {
 }
 function edit(note = empty(state.category)) {
   if (!discard()) return;
+  if (isRepositoryNote(note)) note = copyForPersonal(note);
   state.draft = {...note}; state.tagText = note.tags.join(", "); state.preview = false;
   sidebar.classList.remove("open");
   setNotice(""); render(); $('[name="title"]').focus();
 }
 function merge(items) {
   const ids = new Set(items.map(note => note.id));
-  state.notes = [...items,...state.notes.filter(note => !ids.has(note.id))].sort((a,b) => b.updatedAt.localeCompare(a.updatedAt));
+  state.notes = [...items,...state.notes.filter(note => !ids.has(note.id))].sort(compareNotes);
 }
 function reset() { state.category = ""; state.tag = ""; state.query = ""; search.value = ""; }
 async function reload() {
   state.loading = true; state.error = ""; render();
   try {
-    state.notes = await api();
+    const [personal, source] = await Promise.allSettled([api(), fetch("/api/repository",{cache:"no-store"}).then(async res => {
+      if (!res.ok) throw new Error("Git 학습 노트를 불러오지 못했습니다.");
+      const repository = await res.json();
+      if (repository.version !== 1 || !Array.isArray(repository.notes) || !sourceUrl(repository)) throw new Error("Git 노트 형식을 확인할 수 없습니다.");
+      return repository;
+    })]);
+    state.personalUnavailable = personal.status === "rejected";
+    if (source.status === "fulfilled") { state.repository = source.value; state.repositoryError = ""; }
+    else state.repositoryError = source.reason.message;
+    if (personal.status === "rejected" && !state.repository) throw personal.reason;
+    state.notes = [...(state.repository?.notes ?? []), ...(personal.status === "fulfilled" ? personal.value : [])].sort(compareNotes);
+    if (state.personalUnavailable) setNotice("개인 노트를 불러오지 못했습니다. Git 학습 기록은 읽을 수 있으며 개인 노트 저장은 다시 연결 후 가능합니다.");
+    else if (state.repositoryError) setNotice(state.repository ? "Git 노트를 갱신하지 못해 이전에 읽은 내용을 표시합니다." : state.repositoryError);
     state.selected = new URLSearchParams(location.search).get("note") || state.notes[0]?.id || "";
   } catch (error) { state.error = error.message; }
   finally { state.loading = false; render(); }
@@ -233,6 +258,7 @@ document.addEventListener("click", event => {
     case "json": download("렌더링-노트.json",JSON.stringify({version:1,notes:state.notes},null,2),"application/json"); break;
     case "markdown": download(active.title.replace(/[\\/:*?"<>|]/g,"-")+".md",markdownFile(active),"text/markdown;charset=utf-8"); break;
     case "delete":
+      if (isRepositoryNote(active)) { setNotice("Git 관리 노트는 원본 저장소에서 수정합니다. 개인 메모로 복사할 수 있습니다."); break; }
       if (confirm(`‘${active.title}’ 노트를 삭제할까요?`)) void run(async () => {
         await api("DELETE",{id:active.id});
         state.notes = state.notes.filter(note => note.id !== active.id);
