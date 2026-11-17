@@ -1,0 +1,70 @@
+cmake_minimum_required(VERSION 3.25)
+project(RenderLab VERSION 0.1.0 LANGUAGES CXX)
+
+if(NOT WIN32 OR NOT MSVC)
+    message(FATAL_ERROR "RenderLab currently requires Windows and MSVC (Visual Studio 2022).")
+endif()
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(RenderLabCore STATIC
+    src/core/Camera.cpp
+    src/core/Mesh.cpp
+    src/core/Scene.cpp
+)
+target_include_directories(RenderLabCore PUBLIC src)
+target_compile_definitions(RenderLabCore PUBLIC UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(RenderLabCore PUBLIC /W4 /permissive- /utf-8 /Zc:__cplusplus)
+
+add_executable(RenderLab WIN32
+    src/main.cpp
+    src/app/Application.cpp
+    src/platform/Window.cpp
+    src/render/dx11/Dx11Renderer.cpp
+    src/render/dx11/ResourceManager.cpp
+    src/render/dx11/Overlay.cpp
+)
+target_link_libraries(RenderLab PRIVATE RenderLabCore d3d11 dxgi d3dcompiler d2d1 dwrite windowscodecs shell32)
+target_compile_definitions(RenderLab PRIVATE $<$<CONFIG:Debug>:RENDERLAB_DEBUG>)
+set_target_properties(RenderLab PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:RenderLab>")
+# Compile shaders at runtime so HLSL can be edited without rebuilding C++.
+# Copy on every build, including builds where only the shaders changed.
+add_custom_target(RenderLabShaders ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/shaders" "$<TARGET_FILE_DIR:RenderLab>/shaders"
+    COMMENT "Copying runtime HLSL shaders"
+)
+add_dependencies(RenderLab RenderLabShaders)
+
+add_executable(HelloTriangle WIN32
+    Samples/01_HelloTriangle/Main.cpp
+    Samples/01_HelloTriangle/Triangle.h
+)
+target_compile_definitions(HelloTriangle PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(HelloTriangle PRIVATE /W4 /permissive- /utf-8)
+target_link_libraries(HelloTriangle PRIVATE d3d11 dxgi d3dcompiler shell32)
+set_target_properties(HelloTriangle PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:HelloTriangle>")
+add_custom_target(HelloTriangleShaders
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:HelloTriangle>/lesson01"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Samples/01_HelloTriangle/Triangle.hlsl"
+        "$<TARGET_FILE_DIR:HelloTriangle>/lesson01/Triangle.hlsl"
+)
+add_dependencies(HelloTriangle HelloTriangleShaders)
+
+option(BUILD_TESTING "Build core tests and DX11 smoke validation" ON)
+if(BUILD_TESTING)
+    enable_testing()
+    add_executable(CoreTests tests/CoreTests.cpp)
+    target_link_libraries(CoreTests PRIVATE RenderLabCore)
+    add_test(NAME core COMMAND CoreTests)
+    add_test(NAME dx11_smoke COMMAND RenderLab --warp --smoke-test --capture "${CMAKE_BINARY_DIR}/smoke.png")
+    set_tests_properties(dx11_smoke PROPERTIES TIMEOUT 60)
+    add_test(NAME hello_triangle_warp COMMAND HelloTriangle --warp --smoke-test)
+    set_tests_properties(hello_triangle_warp PROPERTIES TIMEOUT 30)
+endif()
+
+install(TARGETS RenderLab RUNTIME DESTINATION .)
+install(DIRECTORY shaders DESTINATION .)
