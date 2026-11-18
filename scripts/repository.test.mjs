@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,18);
+  assert.equal(repo.notes.length,20);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
@@ -21,13 +21,18 @@ test("session notes have unique stable identities, valid metadata, content and p
   }
   assert.ok(repo.notes.some(n=>n.body.includes("CPU") && n.body.includes("GPU")));
   assert.ok(repo.notes.find(n=>n.id==="git-step-6").body.includes("offsetof"));
+  const movement = repo.notes.find(n=>n.id==="git-moving-triangle");
+  assert.ok(movement.body.includes("UpdateSubresource"));
+  assert.ok(movement.body.includes("VSSetConstantBuffers"));
+  assert.ok(movement.codePaths.includes("Samples/02_MovingTriangle/Main.cpp"));
+  assert.ok(repo.notes.find(n=>n.id==="git-step-7-9-and-shutdown").body.includes("Present"));
 });
 
 test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
   const get = handleRepository(new Request("https://local.test/api/repository"),repositorySnapshot);
   assert.equal(get.status,200);
   assert.match(get.headers.get("cache-control"),/private/);
-  assert.equal((await get.json()).notes.length,18);
+  assert.equal((await get.json()).notes.length,repositorySnapshot.notes.length);
   const head = handleRepository(new Request("https://local.test/api/repository",{method:"HEAD"}),repositorySnapshot);
   assert.equal(await head.text(),"");
   for (const method of ["POST","PATCH","DELETE"]) {
