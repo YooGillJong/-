@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "title": "RenderLab · 첫 삼각형 학습 기록",
-  "sessionDate": "2026-11-18",
+  "title": "RenderLab · DX11 단계별 실습 기록",
+  "sessionDate": "2026-11-19",
   "repositoryUrl": "https://github.com/YooGillJong/-",
   "branch": "main",
   "siteUrl": "https://rendering-lab-notes.lovablehummingbird3.chatgpt.site",
@@ -25,6 +25,8 @@
     {"slug":"step-5","file":"14-step-5.md","title":"14 · 5단계: VS·PS 컴파일과 객체 생성","category":"셰이더","tags":["5단계","Vertex Shader","Pixel Shader"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.hlsl"]},
     {"slug":"step-6","file":"15-step-6.md","title":"15 · 6단계: Input Layout과 래스터화 설정","category":"DirectX 11","tags":["6단계","Input Layout","POSITION·COLOR"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl"]},
     {"slug":"architecture","file":"16-architecture.md","title":"16 · 현재 엔진 구조와 장기 목표","category":"그래픽스 기초","tags":["엔진 구조","백엔드","Draw List"],"codePaths":["src/core/Types.h","src/core/Scene.cpp","src/render/dx11/Dx11Renderer.cpp"]},
-    {"slug":"practice-and-next","file":"17-practice-and-next.md","title":"17 · 실행·검증과 다음 학습 단계","category":"DirectX 11","tags":["실습","빌드","다음 단계"],"codePaths":["build.ps1","Samples/01_HelloTriangle/README.md","tests/CoreTests.cpp"]}
+    {"slug":"practice-and-next","file":"17-practice-and-next.md","title":"17 · 실행·검증과 다음 학습 단계","category":"DirectX 11","tags":["실습","빌드","다음 단계"],"codePaths":["build.ps1","Samples/01_HelloTriangle/README.md","tests/CoreTests.cpp"]},
+    {"slug":"step-7-9-and-shutdown","file":"18-step-7-9-and-shutdown.md","title":"18 · 7~9단계: 연결·Draw·Present와 종료 확인","category":"DirectX 11","tags":["7단계","Draw","Present","Debug Layer"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
+    {"slug":"moving-triangle","file":"19-moving-triangle.md","title":"19 · 실습 02: 키보드 이동과 상수 버퍼","category":"DirectX 11","tags":["실습 02","키보드 입력","Constant Buffer","delta time"],"codePaths":["Samples/02_MovingTriangle/README.md","Samples/02_MovingTriangle/Movement.h","Samples/02_MovingTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/02_MovingTriangle/SmokeCheck.cpp","tests/MovementTests.cpp"]}
   ]
 }

@@ -54,6 +54,24 @@ add_custom_target(HelloTriangleShaders
 )
 add_dependencies(HelloTriangle HelloTriangleShaders)
 
+add_executable(MovingTriangle WIN32
+    Samples/02_MovingTriangle/Main.cpp
+    Samples/02_MovingTriangle/SmokeCheck.cpp
+    Samples/02_MovingTriangle/Movement.h
+    Samples/02_MovingTriangle/Triangle.h
+)
+target_compile_definitions(MovingTriangle PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(MovingTriangle PRIVATE /W4 /permissive- /utf-8)
+target_link_libraries(MovingTriangle PRIVATE d3d11 dxgi d3dcompiler shell32)
+set_target_properties(MovingTriangle PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:MovingTriangle>")
+add_custom_target(MovingTriangleShaders
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:MovingTriangle>/lesson02"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Samples/02_MovingTriangle/Triangle.hlsl"
+        "$<TARGET_FILE_DIR:MovingTriangle>/lesson02/Triangle.hlsl"
+)
+add_dependencies(MovingTriangle MovingTriangleShaders)
+
 option(BUILD_TESTING "Build core tests and DX11 smoke validation" ON)
 if(BUILD_TESTING)
     enable_testing()
@@ -64,6 +82,12 @@ if(BUILD_TESTING)
     set_tests_properties(dx11_smoke PROPERTIES TIMEOUT 60)
     add_test(NAME hello_triangle_warp COMMAND HelloTriangle --warp --smoke-test)
     set_tests_properties(hello_triangle_warp PROPERTIES TIMEOUT 30)
+    add_executable(MovingTriangleTests tests/MovementTests.cpp)
+    target_include_directories(MovingTriangleTests PRIVATE Samples/02_MovingTriangle)
+    target_compile_options(MovingTriangleTests PRIVATE /W4 /permissive- /utf-8)
+    add_test(NAME moving_triangle_math COMMAND MovingTriangleTests)
+    add_test(NAME moving_triangle_warp COMMAND MovingTriangle --warp --smoke-test)
+    set_tests_properties(moving_triangle_warp PROPERTIES TIMEOUT 30)
 endif()
 
 install(TARGETS RenderLab RUNTIME DESTINATION .)

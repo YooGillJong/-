@@ -8,6 +8,12 @@
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target HelloTriangle -Run
 ```
 
+첫 실습 다음은 **[02. 키보드로 삼각형 움직이기](Samples/02_MovingTriangle/README.md)**입니다. 원본 정점은 유지하고, 실행 중 이동량을 상수 버퍼로 전달합니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target MovingTriangle -Run
+```
+
 C++20 / Win32 / Direct3D 11로 만든 첫 번째 실행 가능한 렌더러입니다. 삼각형에서 시작해 자유 이동 카메라가 있는 3D 장면까지 구현했습니다. Windows SDK의 DirectXMath와 Direct2D/DirectWrite를 사용하며, 다운로드해야 하는 외부 라이브러리는 없습니다.
 
 ![DX11 데모](docs/preview.png)

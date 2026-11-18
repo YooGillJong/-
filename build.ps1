@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
-    [ValidateSet('All', 'HelloTriangle')]
+    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle')]
     [string]$Target = 'All',
     [switch]$Test,
     [switch]$Run
@@ -35,17 +35,21 @@ try {
     & $renderLabCmake --preset vs2022
     if ($LASTEXITCODE -ne 0) { throw "CMake configure failed ($LASTEXITCODE)." }
     $buildArguments = @('--build', '--preset', $Configuration.ToLowerInvariant(), '--parallel')
-    if ($Target -ne 'All') { $buildArguments += @('--target', $Target) }
+    if ($Target -ne 'All') {
+        $buildArguments += @('--target', $Target)
+        if ($Test -and $Target -eq 'MovingTriangle') { $buildArguments += 'MovingTriangleTests' }
+    }
     & $renderLabCmake @buildArguments
     if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
     if ($Test) {
         $renderLabCtest = Join-Path (Split-Path -Parent $renderLabCmake) 'ctest.exe'
         $testArguments = @('--test-dir', 'build', '-C', $Configuration, '--output-on-failure')
         if ($Target -eq 'HelloTriangle') { $testArguments += @('-R', '^hello_triangle_') }
+        if ($Target -eq 'MovingTriangle') { $testArguments += @('-R', '^moving_triangle_') }
         & $renderLabCtest @testArguments
         if ($LASTEXITCODE -ne 0) { throw "Validation failed ($LASTEXITCODE)." }
     }
-    $executableName = if ($Target -eq 'HelloTriangle') { 'HelloTriangle' } else { 'RenderLab' }
+    $executableName = if ($Target -eq 'All') { 'RenderLab' } else { $Target }
     $renderLabExe = Join-Path $PSScriptRoot "build\$Configuration\$executableName.exe"
     Write-Host "Built: $renderLabExe"
     if ($Run) { & $renderLabExe }
