@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
-    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle')]
+    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle', 'TransformTriangle')]
     [string]$Target = 'All',
     [switch]$Test,
     [switch]$Run
@@ -38,6 +38,7 @@ try {
     if ($Target -ne 'All') {
         $buildArguments += @('--target', $Target)
         if ($Test -and $Target -eq 'MovingTriangle') { $buildArguments += 'MovingTriangleTests' }
+        if ($Test -and $Target -eq 'TransformTriangle') { $buildArguments += 'TransformTriangleTests' }
     }
     & $renderLabCmake @buildArguments
     if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
@@ -46,6 +47,7 @@ try {
         $testArguments = @('--test-dir', 'build', '-C', $Configuration, '--output-on-failure')
         if ($Target -eq 'HelloTriangle') { $testArguments += @('-R', '^hello_triangle_') }
         if ($Target -eq 'MovingTriangle') { $testArguments += @('-R', '^moving_triangle_') }
+        if ($Target -eq 'TransformTriangle') { $testArguments += @('-R', '^transform_triangle_') }
         & $renderLabCtest @testArguments
         if ($LASTEXITCODE -ne 0) { throw "Validation failed ($LASTEXITCODE)." }
     }

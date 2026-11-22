@@ -72,6 +72,24 @@ add_custom_target(MovingTriangleShaders
 )
 add_dependencies(MovingTriangle MovingTriangleShaders)
 
+add_executable(TransformTriangle WIN32
+    Samples/03_TransformTriangle/Main.cpp
+    Samples/03_TransformTriangle/SmokeCheck.cpp
+    Samples/03_TransformTriangle/Transform.h
+    Samples/03_TransformTriangle/Triangle.h
+)
+target_compile_definitions(TransformTriangle PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(TransformTriangle PRIVATE /W4 /permissive- /utf-8)
+target_link_libraries(TransformTriangle PRIVATE d3d11 dxgi d3dcompiler shell32)
+set_target_properties(TransformTriangle PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:TransformTriangle>")
+add_custom_target(TransformTriangleShaders
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:TransformTriangle>/lesson03"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Samples/03_TransformTriangle/Triangle.hlsl"
+        "$<TARGET_FILE_DIR:TransformTriangle>/lesson03/Triangle.hlsl"
+)
+add_dependencies(TransformTriangle TransformTriangleShaders)
+
 option(BUILD_TESTING "Build core tests and DX11 smoke validation" ON)
 if(BUILD_TESTING)
     enable_testing()
@@ -88,6 +106,13 @@ if(BUILD_TESTING)
     add_test(NAME moving_triangle_math COMMAND MovingTriangleTests)
     add_test(NAME moving_triangle_warp COMMAND MovingTriangle --warp --smoke-test)
     set_tests_properties(moving_triangle_warp PROPERTIES TIMEOUT 30)
+    add_executable(TransformTriangleTests tests/TransformTests.cpp)
+    target_include_directories(TransformTriangleTests PRIVATE Samples/03_TransformTriangle)
+    target_compile_definitions(TransformTriangleTests PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_compile_options(TransformTriangleTests PRIVATE /W4 /permissive- /utf-8)
+    add_test(NAME transform_triangle_math COMMAND TransformTriangleTests)
+    add_test(NAME transform_triangle_warp COMMAND TransformTriangle --warp --smoke-test)
+    set_tests_properties(transform_triangle_warp PROPERTIES TIMEOUT 30)
 endif()
 
 install(TARGETS RenderLab RUNTIME DESTINATION .)

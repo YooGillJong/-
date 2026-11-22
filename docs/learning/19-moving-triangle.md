@@ -101,4 +101,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target MovingTriangle -Tes
 
 MovementSpeed를 작게 바꾸고 다시 빌드하면 더 천천히 움직인다. 셰이더의 x 덧셈만 뺄셈으로 바꾸면 좌우 이동이 뒤집힌다. 확인 후 되돌린다. 이 변경은 화면 이동 검증의 예상 방향과 달라지므로 테스트 실패가 정상이다.
 
-이후 회전·확대와 변환 행렬을 추가한 뒤 3D 큐브·깊이 버퍼·카메라로 확장한다. 이번에는 상수 버퍼의 역할과 CPU 계산이 GPU 출력으로 이어지는 과정을 먼저 이해한다.
+회전·확대와 변환 행렬을 추가한 실습 03은 Samples/03_TransformTriangle에 구현했고 노트 20에 정리했다. 그다음 3D 큐브·깊이 버퍼·카메라로 확장한다. 이번에는 상수 버퍼의 역할과 CPU 계산이 GPU 출력으로 이어지는 과정을 먼저 이해한다.
