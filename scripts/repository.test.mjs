@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,20);
+  assert.equal(repo.notes.length,21);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
@@ -26,6 +26,11 @@ test("session notes have unique stable identities, valid metadata, content and p
   assert.ok(movement.body.includes("VSSetConstantBuffers"));
   assert.ok(movement.codePaths.includes("Samples/02_MovingTriangle/Main.cpp"));
   assert.ok(repo.notes.find(n=>n.id==="git-step-7-9-and-shutdown").body.includes("Present"));
+  const transform = repo.notes.find(n=>n.id==="git-transform-triangle");
+  assert.ok(transform.body.includes("S × R × T"));
+  assert.ok(transform.body.includes("row_major"));
+  assert.ok(transform.body.includes("동차 좌표"));
+  assert.ok(transform.codePaths.includes("Samples/03_TransformTriangle/Transform.h"));
 });
 
 test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
