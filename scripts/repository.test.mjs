@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,21);
+  assert.equal(repo.notes.length,23);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
@@ -31,6 +31,15 @@ test("session notes have unique stable identities, valid metadata, content and p
   assert.ok(transform.body.includes("row_major"));
   assert.ok(transform.body.includes("동차 좌표"));
   assert.ok(transform.codePaths.includes("Samples/03_TransformTriangle/Transform.h"));
+  const rasterization = repo.notes.find(n=>n.id==="git-rasterization");
+  assert.ok(rasterization.body.includes("Pixel Shader"));
+  assert.ok(rasterization.body.includes("래스터화"));
+  assert.ok(rasterization.codePaths.includes("Samples/01_HelloTriangle/Triangle.hlsl"));
+  const reference = repo.notes.find(n=>n.id==="git-dx11-api-reference");
+  assert.ok(reference.body.includes("D3DCompileFromFile"));
+  assert.ok(reference.body.includes("IMMUTABLE"));
+  assert.ok(reference.body.includes("36바이트"));
+  assert.ok(reference.codePaths.includes("Samples/01_HelloTriangle/Main.cpp"));
 });
 
 test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
