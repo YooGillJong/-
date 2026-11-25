@@ -60,4 +60,6 @@ SOLID는 내부 채우기, CULL_NONE은 앞·뒷면 방향에 따른 제거 생�
 
 6단계에서는 두 종류의 상태 객체를 생성한다. 7단계에서 Context에 연결해야 그리기에 사용된다.
 
+래스터화 자체의 의미와 색상 보간은 보충 노트 21, 각 함수 인자와 이름 풀이는 참조 노트 22에서 이어서 읽는다.
+
 참고: [입력 요소](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ns-d3d11-d3d11_input_element_desc), [Input Layout 생성](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/nf-d3d11-id3d11device-createinputlayout), [래스터화 설정](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ns-d3d11-d3d11_rasterizer_desc).

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "RenderLab · DX11 단계별 실습 기록",
-  "sessionDate": "2026-11-23",
+  "sessionDate": "2026-11-26",
   "repositoryUrl": "https://github.com/YooGillJong/-",
   "branch": "main",
   "siteUrl": "https://rendering-lab-notes.lovablehummingbird3.chatgpt.site",
@@ -28,6 +28,8 @@
     {"slug":"practice-and-next","file":"17-practice-and-next.md","title":"17 · 실행·검증과 다음 학습 단계","category":"DirectX 11","tags":["실습","빌드","다음 단계"],"codePaths":["build.ps1","Samples/01_HelloTriangle/README.md","tests/CoreTests.cpp"]},
     {"slug":"step-7-9-and-shutdown","file":"18-step-7-9-and-shutdown.md","title":"18 · 7~9단계: 연결·Draw·Present와 종료 확인","category":"DirectX 11","tags":["7단계","Draw","Present","Debug Layer"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
     {"slug":"moving-triangle","file":"19-moving-triangle.md","title":"19 · 실습 02: 키보드 이동과 상수 버퍼","category":"DirectX 11","tags":["실습 02","키보드 입력","Constant Buffer","delta time"],"codePaths":["Samples/02_MovingTriangle/README.md","Samples/02_MovingTriangle/Movement.h","Samples/02_MovingTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/02_MovingTriangle/SmokeCheck.cpp","tests/MovementTests.cpp"]},
-    {"slug":"transform-triangle","file":"20-transform-triangle.md","title":"20 · 실습 03: 변환 행렬과 이동·회전·확대","category":"DirectX 11","tags":["실습 03","행렬","DirectXMath","동차 좌표","row_major"],"codePaths":["Samples/03_TransformTriangle/README.md","Samples/03_TransformTriangle/Transform.h","Samples/03_TransformTriangle/Triangle.hlsl","Samples/03_TransformTriangle/Main.cpp","Samples/03_TransformTriangle/SmokeCheck.cpp","tests/TransformTests.cpp"]}
+    {"slug":"transform-triangle","file":"20-transform-triangle.md","title":"20 · 실습 03: 변환 행렬과 이동·회전·확대","category":"DirectX 11","tags":["실습 03","행렬","DirectXMath","동차 좌표","row_major"],"codePaths":["Samples/03_TransformTriangle/README.md","Samples/03_TransformTriangle/Transform.h","Samples/03_TransformTriangle/Triangle.hlsl","Samples/03_TransformTriangle/Main.cpp","Samples/03_TransformTriangle/SmokeCheck.cpp","tests/TransformTests.cpp"]},
+    {"slug":"rasterization","file":"21-rasterization.md","title":"21 · 래스터화: 삼각형에서 픽셀 후보까지","category":"그래픽스 기초","tags":["래스터화","보간","픽셀 후보","Rasterizer State"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl"]},
+    {"slug":"dx11-api-reference","file":"22-dx11-api-reference.md","title":"22 · DX11 함수·변수 사전: 이름과 입력·출력","category":"DirectX 11","tags":["함수 사전","인자","HRESULT","Stride·Offset"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/03_TransformTriangle/Main.cpp"]}
   ]
 }
