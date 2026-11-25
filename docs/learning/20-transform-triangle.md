@@ -125,4 +125,4 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target TransformTriangle -
 
 직접 world의 순서를 scale × translation × rotation으로 바꿔 이동 후 회전을 비교한다. 또는 screen 대신 XMMatrixIdentity()를 써서 창 비율의 영향을 본다. 한 번에 하나만 바꾸고 확인 후 되돌린다. 자동 검증은 원래 동작을 예상하므로 실험 중 테스트가 실패할 수 있다.
 
-다음 학습은 3D 큐브와 깊이 버퍼다. 이번에는 행렬이 왜 필요한지, 정점에 어디서 적용되는지부터 이해한다.
+다음 학습은 Samples/04_CubeCamera와 노트 23에 구현·정리했다. 3D 큐브, Orbit 카메라, 원근 투영, 깊이 버퍼와 그리기 순서를 비교한다. 이번에는 행렬이 왜 필요한지, 정점에 어디서 적용되는지부터 이해한다.

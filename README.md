@@ -22,6 +22,12 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target MovingTriangle -Run
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target TransformTriangle -Run
 ```
 
+**[04. 3D 큐브·카메라·깊이 버퍼](Samples/04_CubeCamera/README.md)**에서는 Index Buffer와 World × View × Projection을 사용합니다. 깊이 검사와 그리기 순서를 바꾸며 겹침 결과를 비교합니다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target CubeCamera -Run
+```
+
 C++20 / Win32 / Direct3D 11로 만든 첫 번째 실행 가능한 렌더러입니다. 삼각형에서 시작해 자유 이동 카메라가 있는 3D 장면까지 구현했습니다. Windows SDK의 DirectXMath와 Direct2D/DirectWrite를 사용하며, 다운로드해야 하는 외부 라이브러리는 없습니다.
 
 ![DX11 데모](docs/preview.png)

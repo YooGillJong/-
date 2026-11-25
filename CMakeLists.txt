@@ -90,6 +90,24 @@ add_custom_target(TransformTriangleShaders
 )
 add_dependencies(TransformTriangle TransformTriangleShaders)
 
+add_executable(CubeCamera WIN32
+    Samples/04_CubeCamera/Main.cpp
+    Samples/04_CubeCamera/SmokeCheck.cpp
+    Samples/04_CubeCamera/Camera.h
+    Samples/04_CubeCamera/Cube.h
+)
+target_compile_definitions(CubeCamera PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(CubeCamera PRIVATE /W4 /permissive- /utf-8)
+target_link_libraries(CubeCamera PRIVATE d3d11 dxgi d3dcompiler shell32)
+set_target_properties(CubeCamera PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:CubeCamera>")
+add_custom_target(CubeCameraShaders
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:CubeCamera>/lesson04"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Samples/04_CubeCamera/Cube.hlsl"
+        "$<TARGET_FILE_DIR:CubeCamera>/lesson04/Cube.hlsl"
+)
+add_dependencies(CubeCamera CubeCameraShaders)
+
 option(BUILD_TESTING "Build core tests and DX11 smoke validation" ON)
 if(BUILD_TESTING)
     enable_testing()
@@ -113,6 +131,13 @@ if(BUILD_TESTING)
     add_test(NAME transform_triangle_math COMMAND TransformTriangleTests)
     add_test(NAME transform_triangle_warp COMMAND TransformTriangle --warp --smoke-test)
     set_tests_properties(transform_triangle_warp PROPERTIES TIMEOUT 30)
+    add_executable(CubeCameraTests tests/CubeCameraTests.cpp)
+    target_include_directories(CubeCameraTests PRIVATE Samples/04_CubeCamera)
+    target_compile_definitions(CubeCameraTests PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_compile_options(CubeCameraTests PRIVATE /W4 /permissive- /utf-8)
+    add_test(NAME cube_camera_math COMMAND CubeCameraTests)
+    add_test(NAME cube_camera_warp COMMAND CubeCamera --warp --smoke-test)
+    set_tests_properties(cube_camera_warp PROPERTIES TIMEOUT 30)
 endif()
 
 install(TARGETS RenderLab RUNTIME DESTINATION .)
