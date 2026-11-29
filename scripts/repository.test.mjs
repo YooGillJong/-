@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,26);
+  assert.equal(repo.notes.length,37);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
@@ -53,6 +53,13 @@ test("session notes have unique stable identities, valid metadata, content and p
   const transfer = repo.notes.find(n=>n.id==="git-read-notes-in-other-chat");
   assert.ok(transfer.body.includes("Markdown 내보내기"));
   assert.ok(transfer.body.includes("자동으로 바뀌지"));
+  for(let number=6;number<=15;number++) {
+    const prefix="git-lesson-"+String(number).padStart(2,"0")+"-";
+    const lesson=repo.notes.find(note=>note.id.startsWith(prefix));
+    assert.ok(lesson && lesson.body.includes("실행") && lesson.body.includes("범위와 한계"));
+    assert.ok(lesson.codePaths.some(path=>path.endsWith("Main.cpp")));
+  }
+  assert.ok(repo.notes.find(note=>note.id==="git-dx11-course-complete").body.includes("30개의 렌더링 보고서"));
 });
 
 test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
