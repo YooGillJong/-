@@ -8,31 +8,623 @@
   "siteProjectId": "appgprj_6afc6d6081dc819186e0cf45a98655cf",
   "siteSourceBranch": "site-notes",
   "notes": [
-    {"slug":"session-overview","file":"00-session-overview.md","title":"00 · 이번 세션의 학습 지도","category":"그래픽스 기초","tags":["세션 정리","학습 순서","Hello Triangle"],"codePaths":["Samples/01_HelloTriangle/README.md","Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"vertex-triangle-mesh","file":"01-vertex-triangle-mesh.md","title":"01 · Vertex, Triangle, Mesh와 초기값","category":"그래픽스 기초","tags":["Vertex","Mesh","인덱스"],"codePaths":["src/core/Types.h","src/core/Mesh.cpp","Samples/01_HelloTriangle/Triangle.h"]},
-    {"slug":"namespace","file":"02-namespace.md","title":"02 · namespace와 익명 네임스페이스","category":"C++","tags":["namespace","이름 검색","C++ 기초"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"smart-pointer-wrl","file":"03-smart-pointer-wrl.md","title":"03 · 스마트 포인터, WRL, ComPtr","category":"C++","tags":["RAII","ComPtr","참조 카운트"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"exceptions-hresult","file":"04-exceptions-hresult.md","title":"04 · HRESULT, FAILED, throw와 catch","category":"C++","tags":["예외","HRESULT","참조"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"windows-types","file":"05-windows-types.md","title":"05 · Windows 자료형과 CALLBACK","category":"C++","tags":["Win32","매크로","호출 규약"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"entry-point","file":"06-entry-point.md","title":"06 · EXE는 어떻게 wWinMain을 실행할까","category":"C++","tags":["wWinMain","CRT","시작점"],"codePaths":["CMakeLists.txt","Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"window-procedure","file":"07-window-procedure.md","title":"07 · 보조 함수 B: WindowProc와 메시지","category":"DirectX 11","tags":["콜백","Win32","메시지 루프"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"shader-path","file":"08-shader-path.md","title":"08 · 보조 함수 C: 셰이더 경로와 wchar_t","category":"C++","tags":["경로","wstring","wchar_t"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","CMakeLists.txt"]},
-    {"slug":"shader-compiler-dll","file":"09-shader-compiler-dll.md","title":"09 · 보조 함수 D: HLSL 컴파일과 DLL","category":"셰이더","tags":["HLSL","바이트코드","DLL"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.hlsl"]},
-    {"slug":"lambda","file":"10-lambda.md","title":"10 · 람다, 캡처와 메모리 비용","category":"C++","tags":["람다","캡처","성능"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"render-target-memory","file":"11-render-target-memory.md","title":"11 · 보조 함수 E: Back Buffer, RTV와 메모리","category":"DirectX 11","tags":["RTV","Back Buffer","CPU·GPU 메모리"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"step-3","file":"12-step-3.md","title":"12 · 3단계: Device, Context, SwapChain","category":"DirectX 11","tags":["3단계","초기화","SwapChain"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"step-4","file":"13-step-4.md","title":"13 · 4단계: 정점 버퍼 생성","category":"DirectX 11","tags":["4단계","Vertex Buffer","CreateBuffer"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h"]},
-    {"slug":"step-5","file":"14-step-5.md","title":"14 · 5단계: VS·PS 컴파일과 객체 생성","category":"셰이더","tags":["5단계","Vertex Shader","Pixel Shader"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.hlsl"]},
-    {"slug":"step-6","file":"15-step-6.md","title":"15 · 6단계: Input Layout과 래스터화 설정","category":"DirectX 11","tags":["6단계","Input Layout","POSITION·COLOR"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl"]},
-    {"slug":"architecture","file":"16-architecture.md","title":"16 · 현재 엔진 구조와 장기 목표","category":"그래픽스 기초","tags":["엔진 구조","백엔드","Draw List"],"codePaths":["src/core/Types.h","src/core/Scene.cpp","src/render/dx11/Dx11Renderer.cpp"]},
-    {"slug":"practice-and-next","file":"17-practice-and-next.md","title":"17 · 실행·검증과 다음 학습 단계","category":"DirectX 11","tags":["실습","빌드","다음 단계"],"codePaths":["build.ps1","Samples/01_HelloTriangle/README.md","tests/CoreTests.cpp"]},
-    {"slug":"step-7-9-and-shutdown","file":"18-step-7-9-and-shutdown.md","title":"18 · 7~9단계: 연결·Draw·Present와 종료 확인","category":"DirectX 11","tags":["7단계","Draw","Present","Debug Layer"],"codePaths":["Samples/01_HelloTriangle/Main.cpp"]},
-    {"slug":"moving-triangle","file":"19-moving-triangle.md","title":"19 · 실습 02: 키보드 이동과 상수 버퍼","category":"DirectX 11","tags":["실습 02","키보드 입력","Constant Buffer","delta time"],"codePaths":["Samples/02_MovingTriangle/README.md","Samples/02_MovingTriangle/Movement.h","Samples/02_MovingTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/02_MovingTriangle/SmokeCheck.cpp","tests/MovementTests.cpp"]},
-    {"slug":"transform-triangle","file":"20-transform-triangle.md","title":"20 · 실습 03: 변환 행렬과 이동·회전·확대","category":"DirectX 11","tags":["실습 03","행렬","DirectXMath","동차 좌표","row_major"],"codePaths":["Samples/03_TransformTriangle/README.md","Samples/03_TransformTriangle/Transform.h","Samples/03_TransformTriangle/Triangle.hlsl","Samples/03_TransformTriangle/Main.cpp","Samples/03_TransformTriangle/SmokeCheck.cpp","tests/TransformTests.cpp"]},
-    {"slug":"rasterization","file":"21-rasterization.md","title":"21 · 래스터화: 삼각형에서 픽셀 후보까지","category":"그래픽스 기초","tags":["래스터화","보간","픽셀 후보","Rasterizer State"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl"]},
-    {"slug":"dx11-api-reference","file":"22-dx11-api-reference.md","title":"22 · DX11 함수·변수 사전: 이름과 입력·출력","category":"DirectX 11","tags":["함수 사전","인자","HRESULT","Stride·Offset"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/03_TransformTriangle/Main.cpp","Samples/04_CubeCamera/Main.cpp","Samples/05_TexturedCube/TextureResources.cpp"]},
-    {"slug":"cube-camera","file":"23-cube-camera.md","title":"23 · 실습 04: 3D 큐브·카메라·깊이 버퍼","category":"DirectX 11","tags":["실습 04","카메라","원근 투영","Depth Buffer","DrawIndexed"],"codePaths":["Samples/04_CubeCamera/README.md","Samples/04_CubeCamera/Cube.h","Samples/04_CubeCamera/Camera.h","Samples/04_CubeCamera/Cube.hlsl","Samples/04_CubeCamera/Main.cpp","Samples/04_CubeCamera/SmokeCheck.cpp","tests/CubeCameraTests.cpp"]},
-    {"slug":"textured-cube","file":"24-textured-cube.md","title":"24 · 실습 05: UV·텍스처·SRV·Sampler","category":"DirectX 11","tags":["실습 05","UV","텍스처","SRV","Sampler"],"codePaths":["Samples/05_TexturedCube/README.md","Samples/05_TexturedCube/Cube.h","Samples/05_TexturedCube/TextureData.h","Samples/05_TexturedCube/TextureResources.cpp","Samples/05_TexturedCube/Cube.hlsl","Samples/05_TexturedCube/Main.cpp","tests/TextureTests.cpp"]},
-    {"slug":"read-notes-in-other-chat","file":"25-read-notes-in-other-chat.md","title":"25 · 다른 채팅에 학습 노트 원문 전달하기","category":"그래픽스 기초","tags":["학습 방법","Markdown","Git 원본","자료 전달"],"codePaths":["docs/SITE-SYNC.md","tools/sync-study-site.mjs"]}
+    {
+      "slug": "session-overview",
+      "file": "00-session-overview.md",
+      "title": "00 · 이번 세션의 학습 지도",
+      "category": "그래픽스 기초",
+      "tags": [
+        "세션 정리",
+        "학습 순서",
+        "Hello Triangle"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/README.md",
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "vertex-triangle-mesh",
+      "file": "01-vertex-triangle-mesh.md",
+      "title": "01 · Vertex, Triangle, Mesh와 초기값",
+      "category": "그래픽스 기초",
+      "tags": [
+        "Vertex",
+        "Mesh",
+        "인덱스"
+      ],
+      "codePaths": [
+        "src/core/Types.h",
+        "src/core/Mesh.cpp",
+        "Samples/01_HelloTriangle/Triangle.h"
+      ]
+    },
+    {
+      "slug": "namespace",
+      "file": "02-namespace.md",
+      "title": "02 · namespace와 익명 네임스페이스",
+      "category": "C++",
+      "tags": [
+        "namespace",
+        "이름 검색",
+        "C++ 기초"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "smart-pointer-wrl",
+      "file": "03-smart-pointer-wrl.md",
+      "title": "03 · 스마트 포인터, WRL, ComPtr",
+      "category": "C++",
+      "tags": [
+        "RAII",
+        "ComPtr",
+        "참조 카운트"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "exceptions-hresult",
+      "file": "04-exceptions-hresult.md",
+      "title": "04 · HRESULT, FAILED, throw와 catch",
+      "category": "C++",
+      "tags": [
+        "예외",
+        "HRESULT",
+        "참조"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "windows-types",
+      "file": "05-windows-types.md",
+      "title": "05 · Windows 자료형과 CALLBACK",
+      "category": "C++",
+      "tags": [
+        "Win32",
+        "매크로",
+        "호출 규약"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "entry-point",
+      "file": "06-entry-point.md",
+      "title": "06 · EXE는 어떻게 wWinMain을 실행할까",
+      "category": "C++",
+      "tags": [
+        "wWinMain",
+        "CRT",
+        "시작점"
+      ],
+      "codePaths": [
+        "CMakeLists.txt",
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "window-procedure",
+      "file": "07-window-procedure.md",
+      "title": "07 · 보조 함수 B: WindowProc와 메시지",
+      "category": "DirectX 11",
+      "tags": [
+        "콜백",
+        "Win32",
+        "메시지 루프"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "shader-path",
+      "file": "08-shader-path.md",
+      "title": "08 · 보조 함수 C: 셰이더 경로와 wchar_t",
+      "category": "C++",
+      "tags": [
+        "경로",
+        "wstring",
+        "wchar_t"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "CMakeLists.txt"
+      ]
+    },
+    {
+      "slug": "shader-compiler-dll",
+      "file": "09-shader-compiler-dll.md",
+      "title": "09 · 보조 함수 D: HLSL 컴파일과 DLL",
+      "category": "셰이더",
+      "tags": [
+        "HLSL",
+        "바이트코드",
+        "DLL"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.hlsl"
+      ]
+    },
+    {
+      "slug": "lambda",
+      "file": "10-lambda.md",
+      "title": "10 · 람다, 캡처와 메모리 비용",
+      "category": "C++",
+      "tags": [
+        "람다",
+        "캡처",
+        "성능"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "render-target-memory",
+      "file": "11-render-target-memory.md",
+      "title": "11 · 보조 함수 E: Back Buffer, RTV와 메모리",
+      "category": "DirectX 11",
+      "tags": [
+        "RTV",
+        "Back Buffer",
+        "CPU·GPU 메모리"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "step-3",
+      "file": "12-step-3.md",
+      "title": "12 · 3단계: Device, Context, SwapChain",
+      "category": "DirectX 11",
+      "tags": [
+        "3단계",
+        "초기화",
+        "SwapChain"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "step-4",
+      "file": "13-step-4.md",
+      "title": "13 · 4단계: 정점 버퍼 생성",
+      "category": "DirectX 11",
+      "tags": [
+        "4단계",
+        "Vertex Buffer",
+        "CreateBuffer"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.h"
+      ]
+    },
+    {
+      "slug": "step-5",
+      "file": "14-step-5.md",
+      "title": "14 · 5단계: VS·PS 컴파일과 객체 생성",
+      "category": "셰이더",
+      "tags": [
+        "5단계",
+        "Vertex Shader",
+        "Pixel Shader"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.hlsl"
+      ]
+    },
+    {
+      "slug": "step-6",
+      "file": "15-step-6.md",
+      "title": "15 · 6단계: Input Layout과 래스터화 설정",
+      "category": "DirectX 11",
+      "tags": [
+        "6단계",
+        "Input Layout",
+        "POSITION·COLOR"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.h",
+        "Samples/01_HelloTriangle/Triangle.hlsl"
+      ]
+    },
+    {
+      "slug": "architecture",
+      "file": "16-architecture.md",
+      "title": "16 · 현재 엔진 구조와 장기 목표",
+      "category": "그래픽스 기초",
+      "tags": [
+        "엔진 구조",
+        "백엔드",
+        "Draw List"
+      ],
+      "codePaths": [
+        "src/core/Types.h",
+        "src/core/Scene.cpp",
+        "src/render/dx11/Dx11Renderer.cpp"
+      ]
+    },
+    {
+      "slug": "practice-and-next",
+      "file": "17-practice-and-next.md",
+      "title": "17 · 실행·검증과 다음 학습 단계",
+      "category": "DirectX 11",
+      "tags": [
+        "실습",
+        "빌드",
+        "다음 단계"
+      ],
+      "codePaths": [
+        "build.ps1",
+        "Samples/01_HelloTriangle/README.md",
+        "tests/CoreTests.cpp"
+      ]
+    },
+    {
+      "slug": "step-7-9-and-shutdown",
+      "file": "18-step-7-9-and-shutdown.md",
+      "title": "18 · 7~9단계: 연결·Draw·Present와 종료 확인",
+      "category": "DirectX 11",
+      "tags": [
+        "7단계",
+        "Draw",
+        "Present",
+        "Debug Layer"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp"
+      ]
+    },
+    {
+      "slug": "moving-triangle",
+      "file": "19-moving-triangle.md",
+      "title": "19 · 실습 02: 키보드 이동과 상수 버퍼",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 02",
+        "키보드 입력",
+        "Constant Buffer",
+        "delta time"
+      ],
+      "codePaths": [
+        "Samples/02_MovingTriangle/README.md",
+        "Samples/02_MovingTriangle/Movement.h",
+        "Samples/02_MovingTriangle/Triangle.hlsl",
+        "Samples/02_MovingTriangle/Main.cpp",
+        "Samples/02_MovingTriangle/SmokeCheck.cpp",
+        "tests/MovementTests.cpp"
+      ]
+    },
+    {
+      "slug": "transform-triangle",
+      "file": "20-transform-triangle.md",
+      "title": "20 · 실습 03: 변환 행렬과 이동·회전·확대",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 03",
+        "행렬",
+        "DirectXMath",
+        "동차 좌표",
+        "row_major"
+      ],
+      "codePaths": [
+        "Samples/03_TransformTriangle/README.md",
+        "Samples/03_TransformTriangle/Transform.h",
+        "Samples/03_TransformTriangle/Triangle.hlsl",
+        "Samples/03_TransformTriangle/Main.cpp",
+        "Samples/03_TransformTriangle/SmokeCheck.cpp",
+        "tests/TransformTests.cpp"
+      ]
+    },
+    {
+      "slug": "rasterization",
+      "file": "21-rasterization.md",
+      "title": "21 · 래스터화: 삼각형에서 픽셀 후보까지",
+      "category": "그래픽스 기초",
+      "tags": [
+        "래스터화",
+        "보간",
+        "픽셀 후보",
+        "Rasterizer State"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.h",
+        "Samples/01_HelloTriangle/Triangle.hlsl"
+      ]
+    },
+    {
+      "slug": "dx11-api-reference",
+      "file": "22-dx11-api-reference.md",
+      "title": "22 · DX11 함수·변수 사전: 이름과 입력·출력",
+      "category": "DirectX 11",
+      "tags": [
+        "함수 사전",
+        "인자",
+        "HRESULT",
+        "Stride·Offset"
+      ],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Main.cpp",
+        "Samples/01_HelloTriangle/Triangle.h",
+        "Samples/01_HelloTriangle/Triangle.hlsl",
+        "Samples/02_MovingTriangle/Main.cpp",
+        "Samples/03_TransformTriangle/Main.cpp",
+        "Samples/04_CubeCamera/Main.cpp",
+        "Samples/05_TexturedCube/TextureResources.cpp"
+      ]
+    },
+    {
+      "slug": "cube-camera",
+      "file": "23-cube-camera.md",
+      "title": "23 · 실습 04: 3D 큐브·카메라·깊이 버퍼",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 04",
+        "카메라",
+        "원근 투영",
+        "Depth Buffer",
+        "DrawIndexed"
+      ],
+      "codePaths": [
+        "Samples/04_CubeCamera/README.md",
+        "Samples/04_CubeCamera/Cube.h",
+        "Samples/04_CubeCamera/Camera.h",
+        "Samples/04_CubeCamera/Cube.hlsl",
+        "Samples/04_CubeCamera/Main.cpp",
+        "Samples/04_CubeCamera/SmokeCheck.cpp",
+        "tests/CubeCameraTests.cpp"
+      ]
+    },
+    {
+      "slug": "textured-cube",
+      "file": "24-textured-cube.md",
+      "title": "24 · 실습 05: UV·텍스처·SRV·Sampler",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 05",
+        "UV",
+        "텍스처",
+        "SRV",
+        "Sampler"
+      ],
+      "codePaths": [
+        "Samples/05_TexturedCube/README.md",
+        "Samples/05_TexturedCube/Cube.h",
+        "Samples/05_TexturedCube/TextureData.h",
+        "Samples/05_TexturedCube/TextureResources.cpp",
+        "Samples/05_TexturedCube/Cube.hlsl",
+        "Samples/05_TexturedCube/Main.cpp",
+        "tests/TextureTests.cpp"
+      ]
+    },
+    {
+      "slug": "read-notes-in-other-chat",
+      "file": "25-read-notes-in-other-chat.md",
+      "title": "25 · 다른 채팅에 학습 노트 원문 전달하기",
+      "category": "그래픽스 기초",
+      "tags": [
+        "학습 방법",
+        "Markdown",
+        "Git 원본",
+        "자료 전달"
+      ],
+      "codePaths": [
+        "docs/SITE-SYNC.md",
+        "tools/sync-study-site.mjs"
+      ]
+    },
+    {
+      "slug": "lesson-06-lighting",
+      "file": "26-lighting.md",
+      "title": "26 · 실습 06: 법선과 기본 조명",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 06",
+        "DX11",
+        "lighting"
+      ],
+      "codePaths": [
+        "Samples/06_Lighting/Main.cpp",
+        "Samples/06_Lighting/README.md",
+        "Samples/06_Lighting/Scene.hlsl",
+        "Samples/Progressive/Types.h"
+      ]
+    },
+    {
+      "slug": "lesson-07-free-camera",
+      "file": "27-free-camera.md",
+      "title": "27 · 실습 07: 마우스와 WASD 자유 이동 카메라",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 07",
+        "DX11",
+        "free-camera"
+      ],
+      "codePaths": [
+        "Samples/07_FreeCamera/Main.cpp",
+        "Samples/07_FreeCamera/README.md",
+        "Samples/07_FreeCamera/FreeCamera.h",
+        "Samples/Progressive/Lesson.cpp"
+      ]
+    },
+    {
+      "slug": "lesson-08-asset-loading",
+      "file": "28-asset-loading.md",
+      "title": "28 · 실습 08: OBJ 모델과 PPM 이미지 파일 읽기",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 08",
+        "DX11",
+        "asset-loading"
+      ],
+      "codePaths": [
+        "Samples/08_AssetLoading/Main.cpp",
+        "Samples/08_AssetLoading/README.md",
+        "Samples/08_AssetLoading/AssetLoader.h",
+        "Samples/08_AssetLoading/AssetLoader.cpp",
+        "Samples/08_AssetLoading/Assets/model.obj",
+        "Samples/08_AssetLoading/Assets/albedo.ppm"
+      ]
+    },
+    {
+      "slug": "lesson-09-scene-graph",
+      "file": "29-scene-graph.md",
+      "title": "29 · 실습 09: Scene·Transform과 부모/자식 관계",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 09",
+        "DX11",
+        "scene-graph"
+      ],
+      "codePaths": [
+        "Samples/09_Scene/Main.cpp",
+        "Samples/09_Scene/README.md",
+        "Samples/09_Scene/Scene.h",
+        "Samples/09_Scene/Scene.cpp",
+        "Samples/Progressive/Types.h"
+      ]
+    },
+    {
+      "slug": "lesson-10-resource-cache",
+      "file": "30-resource-cache.md",
+      "title": "30 · 실습 10: 메시·재질·GPU 자원 소유와 캐시",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 10",
+        "DX11",
+        "resource-cache"
+      ],
+      "codePaths": [
+        "Samples/10_Resources/Main.cpp",
+        "Samples/10_Resources/README.md",
+        "Samples/10_Resources/ResourceCache.h",
+        "Samples/10_Resources/ResourceCache.cpp",
+        "Samples/09_Scene/Scene.h"
+      ]
+    },
+    {
+      "slug": "lesson-11-render-target",
+      "file": "31-render-target.md",
+      "title": "31 · 실습 11: 오프스크린 Render Target과 화면 출력",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 11",
+        "DX11",
+        "render-target"
+      ],
+      "codePaths": [
+        "Samples/11_RenderTarget/Main.cpp",
+        "Samples/11_RenderTarget/README.md",
+        "Samples/11_RenderTarget/RenderTarget.h",
+        "Samples/13_PostProcessing/Post.hlsl",
+        "Samples/Progressive/Renderer.cpp"
+      ]
+    },
+    {
+      "slug": "lesson-12-shadow-mapping",
+      "file": "32-shadow-mapping.md",
+      "title": "32 · 실습 12: 빛의 깊이로 그림자 만들기",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 12",
+        "DX11",
+        "shadow-mapping"
+      ],
+      "codePaths": [
+        "Samples/12_ShadowMapping/Main.cpp",
+        "Samples/12_ShadowMapping/README.md",
+        "Samples/12_ShadowMapping/ShadowMap.h",
+        "Samples/06_Lighting/Scene.hlsl",
+        "Samples/Progressive/Renderer.cpp"
+      ]
+    },
+    {
+      "slug": "lesson-13-post-processing",
+      "file": "33-post-processing.md",
+      "title": "33 · 실습 13: 화면 이미지 후처리",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 13",
+        "DX11",
+        "post-processing"
+      ],
+      "codePaths": [
+        "Samples/13_PostProcessing/Main.cpp",
+        "Samples/13_PostProcessing/README.md",
+        "Samples/13_PostProcessing/Post.hlsl",
+        "Samples/11_RenderTarget/RenderTarget.h",
+        "Samples/Progressive/Renderer.cpp"
+      ]
+    },
+    {
+      "slug": "lesson-14-instancing-culling",
+      "file": "34-instancing-culling.md",
+      "title": "34 · 실습 14: 절두체 컬링과 GPU 인스턴싱",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 14",
+        "DX11",
+        "instancing-culling"
+      ],
+      "codePaths": [
+        "Samples/14_Instancing/Main.cpp",
+        "Samples/14_Instancing/README.md",
+        "Samples/14_Instancing/Visibility.h",
+        "Samples/Progressive/Renderer.cpp",
+        "Samples/06_Lighting/Scene.hlsl"
+      ]
+    },
+    {
+      "slug": "lesson-15-engine-showcase",
+      "file": "35-engine-showcase.md",
+      "title": "35 · 실습 15: CPU·GPU 프로파일링과 최종 데모",
+      "category": "DirectX 11",
+      "tags": [
+        "실습 15",
+        "DX11",
+        "engine-showcase"
+      ],
+      "codePaths": [
+        "Samples/15_EngineShowcase/Main.cpp",
+        "Samples/15_EngineShowcase/README.md",
+        "Samples/15_EngineShowcase/GpuProfiler.h",
+        "Samples/Progressive/Lesson.cpp",
+        "Samples/Progressive/Renderer.cpp"
+      ]
+    },
+    {
+      "slug": "dx11-course-complete",
+      "file": "36-dx11-course-complete.md",
+      "title": "36 · DX11 실습 01~15 실행·검증·완료 범위",
+      "category": "DirectX 11",
+      "tags": [
+        "과정 안내",
+        "검증",
+        "DX11",
+        "완료 범위"
+      ],
+      "codePaths": [
+        "Samples/Progressive/README.md",
+        "Samples/Progressive/Lesson.cpp",
+        "Samples/Progressive/Renderer.cpp",
+        "docs/validation/dx11-curriculum.json",
+        "tools/validate-curriculum.mjs"
+      ]
+    }
   ]
 }

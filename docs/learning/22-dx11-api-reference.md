@@ -282,3 +282,20 @@ CreateTexture2D는 색상·깊이 텍스처에 공통으로 쓰는 생성 함수
 실습 05의 SysMemPitch=256은 CPU 이미지에서 다음 행까지의 바이트 간격이다. Vertex stride=32, UV 속성 offset=24, 정점 버퍼 시작 offset=0과 다른 기준이다. 64×64 RGBA 배열의 전체 16,384바이트와도 구별한다. 외부 이미지나 GPU 읽기에서는 padding이 있을 수 있으므로 행 간격을 별도로 확인한다.
 
 첨부 자료 끝의 다른 채팅에서 노트를 읽는 방법은 노트 25에 따로 정리했다. 기존 노트 22를 중복 생성하지 않고, 이 보완과 새 실습 코드 경로를 함께 관리한다.
+
+## 실습 06~15에서 이어지는 API
+
+정점 데이터는 POSITION 12바이트·NORMAL 12바이트·UV 8바이트로 총 32바이트다. 예전 COLOR를 법선으로 교체했으므로 의미와 Input Layout을 함께 확인한다. Frame b0는 160바이트, Object b1은 144바이트, Post b2는 16바이트다. 인스턴싱의 stream 1 역시 World·법선 행렬·색상 144바이트이며, 상수 버퍼와는 다른 정점 입력 경로다.
+
+| 호출 | 새로 이해할 역할 |
+| --- | --- |
+| RegisterRawInputDevices / GetRawInputData | 상대 마우스 입력을 CPU 카메라 방향으로 연결 |
+| XMMatrixLookToLH | 카메라 위치·방향·Up으로 View 계산 |
+| XMMatrixInverse / XMMatrixTranspose | 비균등 확대의 법선 변환 |
+| CreateTexture2D + RTV/SRV | 장면 결과를 이미지로 기록한 뒤 읽기 |
+| SampleCmpLevelZero | 빛의 깊이와 비교해 그림자 판정 |
+| Map(WRITE_DISCARD) / Unmap | 동적 인스턴스 데이터를 GPU 입력에 복사 |
+| DrawIndexedInstanced | 한 메시의 여러 물체를 인스턴스 수만큼 그리기 |
+| CreateQuery / Begin / End / GetData | GPU timestamp를 비동기로 수집 |
+
+세부 입력·출력과 한계는 각 노트 26~35의 '코드와 DX11 연결'을 읽는다. 타임스탬프 End는 그 시점의 GPU 작업 완료를 CPU에서 기다린다는 의미가 아니다. GetData가 S_OK이고 disjoint가 아닌 결과만 시간으로 해석한다.

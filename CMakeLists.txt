@@ -168,5 +168,7 @@ if(BUILD_TESTING)
     set_tests_properties(textured_cube_warp PROPERTIES TIMEOUT 30)
 endif()
 
+include(cmake/Curriculum.cmake)
+
 install(TARGETS RenderLab RUNTIME DESTINATION .)
 install(DIRECTORY shaders DESTINATION .)

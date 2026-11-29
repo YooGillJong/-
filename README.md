@@ -1,5 +1,13 @@
 # RenderLab — DX11 렌더링 엔진
 
+**01~15 DX11 실습 구현을 완료했습니다.** 06~15의 순서·조작·지원 범위는 [과정 안내](Samples/Progressive/README.md)에 있습니다. 최종 장면 실행:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Target EngineShowcase -Run
+```
+
+조명 → 자유 이동 카메라 → OBJ/PPM 로딩 → Scene → 자원 캐시 → Render Target → 그림자 → 후처리 → 컬링·인스턴싱 → CPU/GPU 측정을 순서대로 학습합니다. [검증 기록](docs/validation/dx11-curriculum.json)과 [홈페이지 학습 노트](https://rendering-lab-notes.lovablehummingbird3.chatgpt.site)에서 결과를 확인할 수 있습니다. 기존 RenderLab 데모와 01~05 실행 파일도 유지합니다.
+
 [학습 노트 사이트](https://rendering-lab-notes.lovablehummingbird3.chatgpt.site) · [이번 세션의 학습 기록](docs/learning/00-session-overview.md) · [Git·사이트 동기화 방법](docs/SITE-SYNC.md)
 
 보충 학습: [래스터화와 보간](docs/learning/21-rasterization.md) · [DX11 함수·변수와 입력·출력 사전](docs/learning/22-dx11-api-reference.md)

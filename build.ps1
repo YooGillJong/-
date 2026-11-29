@@ -2,7 +2,9 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
-    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle', 'TransformTriangle', 'CubeCamera', 'TexturedCube')]
+    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle', 'TransformTriangle', 'CubeCamera', 'TexturedCube',
+        'LightingLab', 'FreeCameraLab', 'AssetLoadingLab', 'SceneLab', 'ResourceLab', 'RenderTargetLab',
+        'ShadowLab', 'PostProcessLab', 'InstancingLab', 'EngineShowcase', 'Curriculum')]
     [string]$Target = 'All',
     [switch]$Test,
     [switch]$Run
@@ -10,6 +12,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+
+$courseTargets = [ordered]@{
+    LightingLab='06'; FreeCameraLab='07'; AssetLoadingLab='08'; SceneLab='09'; ResourceLab='10'
+    RenderTargetLab='11'; ShadowLab='12'; PostProcessLab='13'; InstancingLab='14'; EngineShowcase='15'
+}
 
 # Works from ordinary PowerShell; a Developer Command Prompt is not required.
 $cmakeCommand = Get-Command cmake -ErrorAction SilentlyContinue
@@ -35,12 +42,17 @@ try {
     & $renderLabCmake --preset vs2022
     if ($LASTEXITCODE -ne 0) { throw "CMake configure failed ($LASTEXITCODE)." }
     $buildArguments = @('--build', '--preset', $Configuration.ToLowerInvariant(), '--parallel')
-    if ($Target -ne 'All') {
+    if ($Target -eq 'Curriculum') {
+        $buildArguments += '--target'
+        $buildArguments += @($courseTargets.Keys)
+        if ($Test) { $buildArguments += 'LessonCoreTests' }
+    } elseif ($Target -ne 'All') {
         $buildArguments += @('--target', $Target)
         if ($Test -and $Target -eq 'MovingTriangle') { $buildArguments += 'MovingTriangleTests' }
         if ($Test -and $Target -eq 'TransformTriangle') { $buildArguments += 'TransformTriangleTests' }
         if ($Test -and $Target -eq 'CubeCamera') { $buildArguments += 'CubeCameraTests' }
         if ($Test -and $Target -eq 'TexturedCube') { $buildArguments += 'TextureTests' }
+        if ($Test -and $courseTargets.Contains($Target)) { $buildArguments += 'LessonCoreTests' }
     }
     & $renderLabCmake @buildArguments
     if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
@@ -52,10 +64,12 @@ try {
         if ($Target -eq 'TransformTriangle') { $testArguments += @('-R', '^transform_triangle_') }
         if ($Target -eq 'CubeCamera') { $testArguments += @('-R', '^cube_camera_') }
         if ($Target -eq 'TexturedCube') { $testArguments += @('-R', '^textured_cube_') }
+        if ($Target -eq 'Curriculum') { $testArguments += @('-R', '^(lesson_|curriculum_core$)') }
+        elseif ($courseTargets.Contains($Target)) { $testArguments += @('-R', "^(lesson_$($courseTargets[$Target])_warp|curriculum_core)$") }
         & $renderLabCtest @testArguments
         if ($LASTEXITCODE -ne 0) { throw "Validation failed ($LASTEXITCODE)." }
     }
-    $executableName = if ($Target -eq 'All') { 'RenderLab' } else { $Target }
+    $executableName = if ($Target -eq 'All') { 'RenderLab' } elseif ($Target -eq 'Curriculum') { 'EngineShowcase' } else { $Target }
     $renderLabExe = Join-Path $PSScriptRoot "build\$Configuration\$executableName.exe"
     Write-Host "Built: $renderLabExe"
     if ($Run) { & $renderLabExe }
