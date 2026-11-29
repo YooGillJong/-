@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,24);
+  assert.equal(repo.notes.length,26);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
@@ -45,6 +45,14 @@ test("session notes have unique stable identities, valid metadata, content and p
   assert.ok(cube.body.includes("DrawIndexed"));
   assert.ok(cube.body.includes("DepthStencilState"));
   assert.ok(cube.codePaths.includes("Samples/04_CubeCamera/Main.cpp"));
+  const texture = repo.notes.find(n=>n.id==="git-textured-cube");
+  assert.ok(texture.body.includes("PSSetShaderResources"));
+  assert.ok(texture.body.includes("SysMemPitch"));
+  assert.ok(texture.body.includes("Wrap"));
+  assert.ok(texture.codePaths.includes("Samples/05_TexturedCube/Cube.hlsl"));
+  const transfer = repo.notes.find(n=>n.id==="git-read-notes-in-other-chat");
+  assert.ok(transfer.body.includes("Markdown 내보내기"));
+  assert.ok(transfer.body.includes("자동으로 바뀌지"));
 });
 
 test("repository endpoint is read-only and does not require or mutate personal storage", async () => {
