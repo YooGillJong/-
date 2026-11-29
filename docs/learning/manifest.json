@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "RenderLab · DX11 단계별 실습 기록",
-  "sessionDate": "2026-11-26",
+  "sessionDate": "2026-11-30",
   "repositoryUrl": "https://github.com/YooGillJong/-",
   "branch": "main",
   "siteUrl": "https://rendering-lab-notes.lovablehummingbird3.chatgpt.site",
@@ -30,7 +30,9 @@
     {"slug":"moving-triangle","file":"19-moving-triangle.md","title":"19 · 실습 02: 키보드 이동과 상수 버퍼","category":"DirectX 11","tags":["실습 02","키보드 입력","Constant Buffer","delta time"],"codePaths":["Samples/02_MovingTriangle/README.md","Samples/02_MovingTriangle/Movement.h","Samples/02_MovingTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/02_MovingTriangle/SmokeCheck.cpp","tests/MovementTests.cpp"]},
     {"slug":"transform-triangle","file":"20-transform-triangle.md","title":"20 · 실습 03: 변환 행렬과 이동·회전·확대","category":"DirectX 11","tags":["실습 03","행렬","DirectXMath","동차 좌표","row_major"],"codePaths":["Samples/03_TransformTriangle/README.md","Samples/03_TransformTriangle/Transform.h","Samples/03_TransformTriangle/Triangle.hlsl","Samples/03_TransformTriangle/Main.cpp","Samples/03_TransformTriangle/SmokeCheck.cpp","tests/TransformTests.cpp"]},
     {"slug":"rasterization","file":"21-rasterization.md","title":"21 · 래스터화: 삼각형에서 픽셀 후보까지","category":"그래픽스 기초","tags":["래스터화","보간","픽셀 후보","Rasterizer State"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl"]},
-    {"slug":"dx11-api-reference","file":"22-dx11-api-reference.md","title":"22 · DX11 함수·변수 사전: 이름과 입력·출력","category":"DirectX 11","tags":["함수 사전","인자","HRESULT","Stride·Offset"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/03_TransformTriangle/Main.cpp"]},
-    {"slug":"cube-camera","file":"23-cube-camera.md","title":"23 · 실습 04: 3D 큐브·카메라·깊이 버퍼","category":"DirectX 11","tags":["실습 04","카메라","원근 투영","Depth Buffer","DrawIndexed"],"codePaths":["Samples/04_CubeCamera/README.md","Samples/04_CubeCamera/Cube.h","Samples/04_CubeCamera/Camera.h","Samples/04_CubeCamera/Cube.hlsl","Samples/04_CubeCamera/Main.cpp","Samples/04_CubeCamera/SmokeCheck.cpp","tests/CubeCameraTests.cpp"]}
+    {"slug":"dx11-api-reference","file":"22-dx11-api-reference.md","title":"22 · DX11 함수·변수 사전: 이름과 입력·출력","category":"DirectX 11","tags":["함수 사전","인자","HRESULT","Stride·Offset"],"codePaths":["Samples/01_HelloTriangle/Main.cpp","Samples/01_HelloTriangle/Triangle.h","Samples/01_HelloTriangle/Triangle.hlsl","Samples/02_MovingTriangle/Main.cpp","Samples/03_TransformTriangle/Main.cpp","Samples/04_CubeCamera/Main.cpp","Samples/05_TexturedCube/TextureResources.cpp"]},
+    {"slug":"cube-camera","file":"23-cube-camera.md","title":"23 · 실습 04: 3D 큐브·카메라·깊이 버퍼","category":"DirectX 11","tags":["실습 04","카메라","원근 투영","Depth Buffer","DrawIndexed"],"codePaths":["Samples/04_CubeCamera/README.md","Samples/04_CubeCamera/Cube.h","Samples/04_CubeCamera/Camera.h","Samples/04_CubeCamera/Cube.hlsl","Samples/04_CubeCamera/Main.cpp","Samples/04_CubeCamera/SmokeCheck.cpp","tests/CubeCameraTests.cpp"]},
+    {"slug":"textured-cube","file":"24-textured-cube.md","title":"24 · 실습 05: UV·텍스처·SRV·Sampler","category":"DirectX 11","tags":["실습 05","UV","텍스처","SRV","Sampler"],"codePaths":["Samples/05_TexturedCube/README.md","Samples/05_TexturedCube/Cube.h","Samples/05_TexturedCube/TextureData.h","Samples/05_TexturedCube/TextureResources.cpp","Samples/05_TexturedCube/Cube.hlsl","Samples/05_TexturedCube/Main.cpp","tests/TextureTests.cpp"]},
+    {"slug":"read-notes-in-other-chat","file":"25-read-notes-in-other-chat.md","title":"25 · 다른 채팅에 학습 노트 원문 전달하기","category":"그래픽스 기초","tags":["학습 방법","Markdown","Git 원본","자료 전달"],"codePaths":["docs/SITE-SYNC.md","tools/sync-study-site.mjs"]}
   ]
 }

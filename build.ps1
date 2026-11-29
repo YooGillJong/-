@@ -2,7 +2,7 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
-    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle', 'TransformTriangle', 'CubeCamera')]
+    [ValidateSet('All', 'HelloTriangle', 'MovingTriangle', 'TransformTriangle', 'CubeCamera', 'TexturedCube')]
     [string]$Target = 'All',
     [switch]$Test,
     [switch]$Run
@@ -40,6 +40,7 @@ try {
         if ($Test -and $Target -eq 'MovingTriangle') { $buildArguments += 'MovingTriangleTests' }
         if ($Test -and $Target -eq 'TransformTriangle') { $buildArguments += 'TransformTriangleTests' }
         if ($Test -and $Target -eq 'CubeCamera') { $buildArguments += 'CubeCameraTests' }
+        if ($Test -and $Target -eq 'TexturedCube') { $buildArguments += 'TextureTests' }
     }
     & $renderLabCmake @buildArguments
     if ($LASTEXITCODE -ne 0) { throw "Build failed ($LASTEXITCODE)." }
@@ -50,6 +51,7 @@ try {
         if ($Target -eq 'MovingTriangle') { $testArguments += @('-R', '^moving_triangle_') }
         if ($Target -eq 'TransformTriangle') { $testArguments += @('-R', '^transform_triangle_') }
         if ($Target -eq 'CubeCamera') { $testArguments += @('-R', '^cube_camera_') }
+        if ($Target -eq 'TexturedCube') { $testArguments += @('-R', '^textured_cube_') }
         & $renderLabCtest @testArguments
         if ($LASTEXITCODE -ne 0) { throw "Validation failed ($LASTEXITCODE)." }
     }

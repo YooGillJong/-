@@ -247,3 +247,38 @@ UpdateSubresource(buffer,0,nullptr,&data,0,0)는 CPU의 data를 지정한 전체
 첨부 자료의 예시 변수 vertices/rtv/vsBlob/rasterState는 현재 코드에서 TriangleVertices/renderTarget/vsCode/rasterizer에 대응한다. DEFAULT 정점 버퍼와 메모리 기반 D3DCompile 예시는 현재의 IMMUTABLE·D3DCompileFromFile과 구분했다. 실제 초기 창 목표는 960×720이며 Viewport는 매 프레임 Client Area 크기를 따른다. 현재 사용하지 않는 DrawIndexed는 별도 확장 개념으로 표시했다. 자료에 남아 있던 인터랙티브 예제 자리표시자는 위 이해 확인 문제로 바꿨다.
 
 주제별 자세한 설명은 노트 12~15, 18~21과 현재 코드 링크를 함께 본다. 이름 풀이를 확인한 뒤 **무엇을 입력받고 무엇을 바꾸는 함수인지** 말할 수 있으면 다음 코드를 읽기가 쉬워진다.
+
+## 2026년 11월 30일 첨부 자료 보완: 실습별 숫자와 새 API
+
+다시 첨부된 함수 사전의 공통 내용은 이 노트에 통합했다. 예시 이름·초기화 방식은 앞서 설명한 HelloTriangle 기준으로 읽으며, 실습 04·05에서 달라지는 값을 혼동하지 않는다.
+
+| 항목 | 실습 01 | 실습 04 | 실습 05 |
+| --- | --- | --- | --- |
+| 정점 하나의 데이터 | 위치·색상 | 위치·면 색상 | 위치·면 색상·UV |
+| Vertex stride | 24바이트 | 24바이트 | 32바이트 |
+| Input Layout 속성 수 | 2 | 2 | 3 |
+| 정점/인덱스 수 | 3 / 없음 | 24 / 36 | 24 / 36 |
+| 그리기 | Draw(3,0) | DrawIndexed(36,0,0) | DrawIndexed(36,0,0) |
+| 출력 연결 | RTV | RTV + DSV | RTV + DSV |
+| 셰이더 추가 입력 | 정점 속성 | VS 행렬·색상 b0 | VS b0, PS 옵션 b1·SRV t0·Sampler s0 |
+
+실습 02의 이동 버퍼는 16바이트, 03의 행렬 버퍼는 64바이트, 04·05의 물체 버퍼는 80바이트다. 05에는 별도로 PS 텍스처 옵션 16바이트를 추가했다. 상수 버퍼 크기는 한 가지 고정 크기가 아니라 각 셰이더의 메모리 배치에 맞춘다.
+
+| API | 입력 | 출력 또는 변경 | 반환형 |
+| --- | --- | --- | --- |
+| CreateTexture2D | 이미지 크기·형식·용도와 초기 픽셀 | Texture2D 포인터를 출력 인자로 받음 | HRESULT |
+| CreateDepthStencilView | 깊이 텍스처와 View 설명 | DSV 포인터 | HRESULT |
+| CreateDepthStencilState | 깊이·스텐실 비교 규칙 | 상태 객체 포인터 | HRESULT |
+| ClearDepthStencilView | DSV, Clear 플래그, 깊이, 스텐실 값 | 깊이 버퍼 초기화 요청 | void |
+| OMSetDepthStencilState | 상태 객체, 스텐실 참조값 | 깊이 비교 규칙 연결 | void |
+| CreateShaderResourceView | 읽을 리소스와 View 설명 | SRV 포인터 | HRESULT |
+| CreateSamplerState | 필터·주소·LOD 규칙 | Sampler State 포인터 | HRESULT |
+| PSSetShaderResources | 시작 슬롯, 개수, SRV 포인터 배열 | PS의 t 슬롯 연결 | void |
+| PSSetSamplers | 시작 슬롯, 개수, Sampler 포인터 배열 | PS의 s 슬롯 연결 | void |
+| PSSetConstantBuffers | 시작 슬롯, 개수, Buffer 포인터 배열 | PS의 b 슬롯 연결 | void |
+
+CreateTexture2D는 색상·깊이 텍스처에 공통으로 쓰는 생성 함수다. BindFlags와 View 사용 목적이 다르다. SRV는 Shader Resource View, 즉 셰이더 읽기용 View다. Sampler는 UV에서 색을 읽는 규칙이며 픽셀 데이터 자체를 보관하는 리소스는 아니다.
+
+실습 05의 SysMemPitch=256은 CPU 이미지에서 다음 행까지의 바이트 간격이다. Vertex stride=32, UV 속성 offset=24, 정점 버퍼 시작 offset=0과 다른 기준이다. 64×64 RGBA 배열의 전체 16,384바이트와도 구별한다. 외부 이미지나 GPU 읽기에서는 padding이 있을 수 있으므로 행 간격을 별도로 확인한다.
+
+첨부 자료 끝의 다른 채팅에서 노트를 읽는 방법은 노트 25에 따로 정리했다. 기존 노트 22를 중복 생성하지 않고, 이 보완과 새 실습 코드 경로를 함께 관리한다.

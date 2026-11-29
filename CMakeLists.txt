@@ -108,6 +108,27 @@ add_custom_target(CubeCameraShaders
 )
 add_dependencies(CubeCamera CubeCameraShaders)
 
+add_executable(TexturedCube WIN32
+    Samples/05_TexturedCube/Main.cpp
+    Samples/05_TexturedCube/TextureResources.cpp
+    Samples/05_TexturedCube/SmokeCheck.cpp
+    Samples/05_TexturedCube/Camera.h
+    Samples/05_TexturedCube/Cube.h
+    Samples/05_TexturedCube/TextureData.h
+    Samples/05_TexturedCube/TextureResources.h
+)
+target_compile_definitions(TexturedCube PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_compile_options(TexturedCube PRIVATE /W4 /permissive- /utf-8)
+target_link_libraries(TexturedCube PRIVATE d3d11 dxgi d3dcompiler shell32)
+set_target_properties(TexturedCube PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:TexturedCube>")
+add_custom_target(TexturedCubeShaders
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:TexturedCube>/lesson05"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/Samples/05_TexturedCube/Cube.hlsl"
+        "$<TARGET_FILE_DIR:TexturedCube>/lesson05/Cube.hlsl"
+)
+add_dependencies(TexturedCube TexturedCubeShaders)
+
 option(BUILD_TESTING "Build core tests and DX11 smoke validation" ON)
 if(BUILD_TESTING)
     enable_testing()
@@ -138,6 +159,13 @@ if(BUILD_TESTING)
     add_test(NAME cube_camera_math COMMAND CubeCameraTests)
     add_test(NAME cube_camera_warp COMMAND CubeCamera --warp --smoke-test)
     set_tests_properties(cube_camera_warp PROPERTIES TIMEOUT 30)
+    add_executable(TextureTests tests/TextureTests.cpp)
+    target_include_directories(TextureTests PRIVATE Samples/05_TexturedCube)
+    target_compile_definitions(TextureTests PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_compile_options(TextureTests PRIVATE /W4 /permissive- /utf-8)
+    add_test(NAME textured_cube_math COMMAND TextureTests)
+    add_test(NAME textured_cube_warp COMMAND TexturedCube --warp --smoke-test)
+    set_tests_properties(textured_cube_warp PROPERTIES TIMEOUT 30)
 endif()
 
 install(TARGETS RenderLab RUNTIME DESTINATION .)
