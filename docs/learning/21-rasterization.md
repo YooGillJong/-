@@ -123,3 +123,7 @@ Bounding Box는 검사할 사각 범위, Edge Function은 선의 어느 쪽에 �
 Samples/01_HelloTriangle/Main.cpp에서 FillMode를 WIREFRAME으로 바꾸고 HelloTriangle만 다시 빌드하면 내부 채우기와 경계를 비교할 수 있다. 확인 후 SOLID로 되돌린다. PSMain에서 input.color 대신 고정된 빨강 float4(1,0,0,1)을 반환하면, 같은 삼각형 커버리지에 최종 색상만 달라지는 것을 볼 수 있다. 수정 후 원래 코드로 되돌린다.
 
 숫자·인자별 해석은 노트 22, Input Layout은 노트 15, Draw/Present는 노트 18과 연결해서 읽는다.
+
+## 추가 학습: 가중치를 구하는 공식과 원근 보정
+
+2026년 12월 1일 전달된 추가 자료는 노트 37~38로 정리했다. [노트 37](37-barycentric-coordinates.md)은 외적·Edge Function의 부호 있는 넓이를 이용해 가중치를 구하는 이유와 C++ 계산 예시를 설명한다. [노트 38](38-perspective-correct-interpolation.md)은 화면 공간 가중치를 클립 w로 보정하는 이유, UV와 깊이의 차이, HLSL의 linear/noperspective를 설명한다. 이 노트의 개요를 이해한 뒤 두 글을 읽으면 된다.

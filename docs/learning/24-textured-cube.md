@@ -166,3 +166,7 @@ CPU 테스트는 UV 배치, 32바이트 정점과 16바이트 옵션, 이미지 
 - [HLSL Sample](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-to-sample)
 
 이 실습을 마치면 '정점의 UV → 보간된 UV → 텍스처 읽기 → 최종 픽셀 색'을 자신의 말로 설명하는 것이 목표입니다. 다음에는 법선·광원을 이용해 직접 정한 면 밝기를 실제 조명 계산으로 확장할 수 있습니다.
+
+## 추가 학습: UV는 어떤 비율로 보간될까?
+
+2026년 12월 1일 추가한 [노트 37](37-barycentric-coordinates.md)에서 Edge Function으로 화면상의 가중치를 구하고, [노트 38](38-perspective-correct-interpolation.md)에서 클립 w를 반영해 원근 보정하는 공식을 유도합니다. Cube.hlsl의 output.uv=input.uv와 PS의 Sample 사이에 이 GPU 보간 처리가 있습니다. 노트 38에는 noperspective로 비교하는 수동 실험과 기본 설정으로 되돌리는 순서도 정리했습니다. 텍스처 필터의 Linear와 HLSL 보간 지정자 linear는 서로 다른 설정입니다.

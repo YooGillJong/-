@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "RenderLab · DX11 단계별 실습 기록",
-  "sessionDate": "2026-11-30",
+  "sessionDate": "2026-12-01",
   "repositoryUrl": "https://github.com/YooGillJong/-",
   "branch": "main",
   "siteUrl": "https://rendering-lab-notes.lovablehummingbird3.chatgpt.site",
@@ -624,6 +624,30 @@
         "Samples/Progressive/Renderer.cpp",
         "docs/validation/dx11-curriculum.json",
         "tools/validate-curriculum.mjs"
+      ]
+    },
+    {
+      "slug": "barycentric-coordinates",
+      "file": "37-barycentric-coordinates.md",
+      "title": "37 · 무게중심 좌표: Edge Function·넓이·색상 보간",
+      "category": "그래픽스 기초",
+      "tags": ["무게중심 좌표", "Barycentric", "Edge Function", "보간", "외적"],
+      "codePaths": [
+        "Samples/01_HelloTriangle/Triangle.h",
+        "Samples/01_HelloTriangle/Triangle.hlsl",
+        "Samples/05_TexturedCube/Cube.hlsl"
+      ]
+    },
+    {
+      "slug": "perspective-correct-interpolation",
+      "file": "38-perspective-correct-interpolation.md",
+      "title": "38 · 원근 보정 보간: 화면의 50%와 3D의 20%",
+      "category": "그래픽스 기초",
+      "tags": ["원근 보정", "클립 w", "UV", "linear", "noperspective"],
+      "codePaths": [
+        "Samples/05_TexturedCube/Cube.hlsl",
+        "Samples/05_TexturedCube/Camera.h",
+        "Samples/06_Lighting/Scene.hlsl"
       ]
     }
   ]
