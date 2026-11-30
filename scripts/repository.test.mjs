@@ -7,7 +7,7 @@ import {categories,states} from "../ui/notes.js";
 
 test("session notes have unique stable identities, valid metadata, content and pinned source links", () => {
   const repo = repositorySnapshot;
-  assert.equal(repo.notes.length,37);
+  assert.equal(repo.notes.length,39);
   assert.equal(new Set(repo.notes.map(n=>n.id)).size,repo.notes.length);
   assert.match(repo.commit,/^[0-9a-f]{40}$/);
   for (const note of repo.notes) {
