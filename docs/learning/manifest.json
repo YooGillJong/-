@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "RenderLab · DX11 단계별 실습 기록",
-  "sessionDate": "2026-12-01",
+  "sessionDate": "2026-12-07",
   "repositoryUrl": "https://github.com/YooGillJong/-",
   "branch": "main",
   "siteUrl": "https://rendering-lab-notes.lovablehummingbird3.chatgpt.site",
@@ -631,7 +631,13 @@
       "file": "37-barycentric-coordinates.md",
       "title": "37 · 무게중심 좌표: Edge Function·넓이·색상 보간",
       "category": "그래픽스 기초",
-      "tags": ["무게중심 좌표", "Barycentric", "Edge Function", "보간", "외적"],
+      "tags": [
+        "무게중심 좌표",
+        "Barycentric",
+        "Edge Function",
+        "보간",
+        "외적"
+      ],
       "codePaths": [
         "Samples/01_HelloTriangle/Triangle.h",
         "Samples/01_HelloTriangle/Triangle.hlsl",
@@ -643,11 +649,76 @@
       "file": "38-perspective-correct-interpolation.md",
       "title": "38 · 원근 보정 보간: 화면의 50%와 3D의 20%",
       "category": "그래픽스 기초",
-      "tags": ["원근 보정", "클립 w", "UV", "linear", "noperspective"],
+      "tags": [
+        "원근 보정",
+        "클립 w",
+        "UV",
+        "linear",
+        "noperspective"
+      ],
       "codePaths": [
         "Samples/05_TexturedCube/Cube.hlsl",
         "Samples/05_TexturedCube/Camera.h",
         "Samples/06_Lighting/Scene.hlsl"
+      ]
+    },
+    {
+      "slug": "specular-pbr-gltf",
+      "file": "39-specular-pbr-gltf.md",
+      "title": "39 · 정반사광·PBR·Material과 glTF",
+      "category": "그래픽스 기초",
+      "tags": [
+        "Specular",
+        "Blinn-Phong",
+        "PBR",
+        "BRDF",
+        "glTF",
+        "Material"
+      ],
+      "codePaths": [
+        "Samples/06_Lighting/Scene.hlsl",
+        "Samples/08_AssetLoading/README.md",
+        "Samples/Progressive/Types.h"
+      ]
+    },
+    {
+      "slug": "render-architecture-theory",
+      "file": "40-render-architecture-theory.md",
+      "title": "40 · Forward/Deferred·Render Pass·Render Graph",
+      "category": "DirectX 11",
+      "tags": [
+        "Forward",
+        "Deferred",
+        "G-Buffer",
+        "Render Pass",
+        "Render Graph",
+        "RTV",
+        "SRV"
+      ],
+      "codePaths": [
+        "Samples/11_RenderTarget/RenderTarget.h",
+        "Samples/Progressive/Renderer.cpp",
+        "Samples/13_PostProcessing/Post.hlsl"
+      ]
+    },
+    {
+      "slug": "next-theory-07-15",
+      "file": "41-next-theory-07-15.md",
+      "title": "41 · 다음 이론 학습 순서: DX11 실습 07~15",
+      "category": "DirectX 11",
+      "tags": [
+        "학습 로드맵",
+        "Scene Graph",
+        "Resource Cache",
+        "Offscreen",
+        "Instancing",
+        "Profiling"
+      ],
+      "codePaths": [
+        "Samples/Progressive/Renderer.cpp",
+        "Samples/Progressive/Lesson.cpp",
+        "Samples/09_Scene/Scene.h",
+        "Samples/10_Resources/ResourceCache.h"
       ]
     }
   ]
