@@ -46,6 +46,12 @@ C++20 / Win32 / Direct3D 11로 만든 첫 번째 실행 가능한 렌더러입�
 
 ![DX11 데모](docs/preview.png)
 
+## 추가 학습 노트: 렌더링에서 게임 엔진까지 (2026-12-15)
+
+[42 — 전체 학습 지도](docs/learning/42-graphics-study-map.md) · [43 — 렌더링 파이프라인/Clipping/Software Renderer](docs/learning/43-rendering-pipeline-clipping-software.md) · [44 — 플레이 가능한 게임 엔진 로드맵](docs/learning/44-playable-game-engine-roadmap.md)
+
+*주의: 42~44는 학습 정리 및 구현 계획이다. 기존 실습 01~15의 코드/검증 상태와 별도로, 플레이 가능한 게임 엔진과 CPU 소프트웨어 래스터라이저는 아직 구현 전이다.*
+
 ## 바로 실행하기
 
 이미 빌드한 Debug 실행 파일: `build/Debug/RenderLab.exe`
